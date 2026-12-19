@@ -1,0 +1,500 @@
+
+const healthDatabase = [
+  // GENERAL HEALTH
+  {
+    name: "Fever",
+    keywords: ["fever", "high temperature", "chills"],
+    possible: ["Viral infection", "Influenza", "Dengue", "Malaria", "Other infections"],
+    symptoms: ["Raised temperature", "Chills", "Body aches", "Fatigue"],
+    tests: ["Clinical examination", "CBC", "Dengue or malaria tests when indicated"],
+    care: ["Rest", "Drink fluids", "Monitor temperature"],
+    treatment: "Depends on the cause. Medical assessment is important if fever persists or worsens."
+  },
+  {
+    name: "Fatigue and Weakness",
+    keywords: ["fatigue", "weakness", "tiredness", "low energy", "exhausted"],
+    possible: ["Anemia", "Thyroid disorders", "Sleep problems", "Diabetes", "Infections"],
+    symptoms: ["Low energy", "Tiredness", "Difficulty concentrating"],
+    tests: ["CBC", "Blood glucose", "Thyroid tests when indicated"],
+    care: ["Maintain regular sleep", "Eat balanced meals", "Stay hydrated"],
+    treatment: "Treatment depends on the underlying cause. Persistent unexplained fatigue needs medical assessment."
+  },
+  {
+    name: "Dehydration",
+    keywords: ["dehydration", "very thirsty", "dry mouth", "dark urine"],
+    possible: ["Fluid loss", "Vomiting", "Diarrhea", "Excessive sweating"],
+    symptoms: ["Thirst", "Dry mouth", "Dark urine", "Dizziness", "Reduced urination"],
+    tests: ["Clinical assessment", "Electrolytes and kidney function if indicated"],
+    care: ["Take frequent fluids", "Use oral rehydration solution when appropriate"],
+    treatment: "Treatment depends on severity. Confusion, fainting, or very little urine requires urgent medical attention."
+  },
+
+  // RESPIRATORY CONDITIONS
+  {
+    name: "Common Cold",
+    keywords: ["cold", "common cold", "runny nose", "blocked nose", "sneezing"],
+    possible: ["Common cold", "Allergic rhinitis", "Sinusitis", "Influenza"],
+    symptoms: ["Runny nose", "Sneezing", "Sore throat", "Mild cough"],
+    tests: ["Usually no tests", "Flu or COVID testing when indicated"],
+    care: ["Rest", "Drink fluids", "Saline nasal spray"],
+    treatment: "Usually supportive care. Antibiotics do not treat ordinary viral colds."
+  },
+  {
+    name: "Influenza",
+    keywords: ["influenza", "flu", "seasonal flu"],
+    possible: ["Influenza A", "Influenza B", "Other viral infections"],
+    symptoms: ["Fever", "Body aches", "Cough", "Headache", "Fatigue"],
+    tests: ["Flu test when indicated", "Clinical examination"],
+    care: ["Rest", "Drink fluids", "Avoid close contact with others while ill"],
+    treatment: "A clinician may consider antiviral treatment, particularly for people at higher risk."
+  },
+  {
+    name: "Asthma",
+    keywords: ["asthma", "wheezing", "asthmatic", "tight chest"],
+    possible: ["Asthma", "Allergic airway disease"],
+    symptoms: ["Wheezing", "Breathlessness", "Cough", "Chest tightness"],
+    tests: ["Spirometry", "Peak flow testing", "Allergy assessment when appropriate"],
+    care: ["Avoid known triggers", "Follow an established asthma action plan"],
+    treatment: "Treatment may include prescribed inhalers. Severe breathing difficulty is an emergency."
+  },
+  {
+    name: "Bronchitis",
+    keywords: ["bronchitis", "chest cough", "mucus cough"],
+    possible: ["Acute bronchitis", "Viral respiratory infection", "Other airway conditions"],
+    symptoms: ["Cough", "Mucus", "Chest discomfort", "Fatigue"],
+    tests: ["Clinical examination", "Chest X-ray if pneumonia is suspected"],
+    care: ["Rest", "Drink fluids", "Avoid smoking and smoke exposure"],
+    treatment: "Often improves with supportive care. Treatment depends on the cause."
+  },
+  {
+    name: "Pneumonia",
+    keywords: ["pneumonia", "lung infection"],
+    possible: ["Bacterial pneumonia", "Viral pneumonia", "Other lung infections"],
+    symptoms: ["Cough", "Fever", "Breathlessness", "Chest pain", "Fatigue"],
+    tests: ["Chest X-ray", "Oxygen measurement", "Blood tests when indicated"],
+    care: ["Seek prompt medical assessment", "Rest and maintain hydration"],
+    treatment: "Requires medical assessment. Treatment depends on the organism and severity."
+  },
+
+  // HEAD, BRAIN AND NERVOUS SYSTEM
+  {
+    name: "Headache",
+    keywords: ["headache", "head pain", "heavy head"],
+    possible: ["Tension headache", "Migraine", "Sinus-related headache", "Dehydration"],
+    symptoms: ["Head pain", "Pressure", "Nausea", "Light sensitivity"],
+    tests: ["Clinical examination", "Neurological examination", "Imaging if indicated"],
+    care: ["Rest", "Drink water", "Take screen breaks"],
+    treatment: "Depends on headache type. A sudden extremely severe headache requires emergency assessment."
+  },
+  {
+    name: "Migraine",
+    keywords: ["migraine", "one sided headache", "throbbing headache"],
+    possible: ["Migraine with aura", "Migraine without aura"],
+    symptoms: ["Throbbing headache", "Nausea", "Light sensitivity", "Sound sensitivity"],
+    tests: ["Clinical assessment", "Neurological examination"],
+    care: ["Rest in a quiet dark room", "Maintain regular sleep", "Identify possible triggers"],
+    treatment: "A clinician can recommend appropriate acute or preventive treatment."
+  },
+  {
+    name: "Dizziness and Vertigo",
+    keywords: ["dizziness", "vertigo", "room spinning", "balance problem"],
+    possible: ["Inner-ear disorders", "Low blood pressure", "Medication effects", "Migraine"],
+    symptoms: ["Spinning sensation", "Unsteadiness", "Nausea", "Balance difficulty"],
+    tests: ["Blood pressure measurement", "Ear and neurological examination", "Other tests if indicated"],
+    care: ["Sit or lie down safely", "Avoid driving", "Seek assessment if recurring"],
+    treatment: "Treatment depends on the cause. Sudden dizziness with weakness, speech problems, or vision changes is an emergency."
+  },
+  {
+    name: "Seizures",
+    keywords: ["seizure", "convulsion", "fits", "epilepsy"],
+    possible: ["Epilepsy", "Metabolic disturbances", "Infections", "Other neurological conditions"],
+    symptoms: ["Uncontrolled movements", "Altered awareness", "Confusion afterward"],
+    tests: ["Neurological examination", "EEG", "Brain imaging and blood tests when indicated"],
+    care: ["Protect the person from nearby hazards", "Do not restrain movements", "Do not put anything in their mouth"],
+    treatment: "Requires medical assessment. A first seizure, prolonged seizure, or repeated seizures without recovery require emergency help."
+  },
+  {
+    name: "Stroke",
+    keywords: ["stroke", "face drooping", "slurred speech", "one sided weakness"],
+    possible: ["Ischemic stroke", "Hemorrhagic stroke", "Transient ischemic attack"],
+    symptoms: ["Face drooping", "Arm weakness", "Speech difficulty", "Sudden vision or balance problems"],
+    tests: ["Emergency brain CT or MRI", "Blood tests", "Heart and blood vessel assessment"],
+    care: ["Call emergency services immediately", "Note when symptoms began", "Do not wait for symptoms to improve"],
+    treatment: "A medical emergency requiring immediate hospital treatment."
+  },
+  {
+    name: "Neuropathy",
+    keywords: ["neuropathy", "tingling", "numbness", "burning feet", "nerve pain"],
+    possible: ["Diabetic neuropathy", "Vitamin deficiency", "Nerve compression", "Other nerve disorders"],
+    symptoms: ["Tingling", "Numbness", "Burning pain", "Reduced sensation"],
+    tests: ["Neurological examination", "Blood glucose", "Vitamin B12 testing when indicated"],
+    care: ["Protect numb areas from injury", "Arrange medical assessment"],
+    treatment: "Depends on the cause. New or rapidly worsening weakness requires urgent evaluation."
+  },
+
+  // EYES
+  {
+    name: "Blurred Vision",
+    keywords: ["blurred vision", "blurry vision", "vision blur", "unclear vision"],
+    possible: ["Refractive error", "Dry eyes", "Eye strain", "Migraine", "Eye disease"],
+    symptoms: ["Hazy vision", "Difficulty focusing", "Eye discomfort", "Headache"],
+    tests: ["Visual acuity", "Eye examination", "Refraction test"],
+    care: ["Do not drive while vision is blurred", "Arrange an eye examination"],
+    treatment: "Depends on the cause. Sudden vision changes need urgent medical assessment."
+  },
+  {
+    name: "Conjunctivitis",
+    keywords: ["conjunctivitis", "pink eye", "red eye", "sticky eyes"],
+    possible: ["Viral conjunctivitis", "Bacterial conjunctivitis", "Allergic conjunctivitis"],
+    symptoms: ["Redness", "Itching", "Discharge", "Watering"],
+    tests: ["Eye examination"],
+    care: ["Wash hands", "Avoid rubbing eyes", "Do not share towels"],
+    treatment: "Depends on the cause. Eye pain, light sensitivity, or reduced vision needs urgent eye assessment."
+  },
+  {
+    name: "Cataracts",
+    keywords: ["cataract", "cloudy vision", "cloudy lens"],
+    possible: ["Age-related cataract", "Other forms of cataract"],
+    symptoms: ["Gradually blurred vision", "Glare", "Poor night vision"],
+    tests: ["Eye examination", "Visual acuity test"],
+    care: ["Arrange regular eye checks", "Avoid driving if vision is unsafe"],
+    treatment: "An eye specialist can assess whether cataract surgery is appropriate."
+  },
+  {
+    name: "Glaucoma",
+    keywords: ["glaucoma", "eye pressure", "tunnel vision"],
+    possible: ["Open-angle glaucoma", "Angle-closure glaucoma"],
+    symptoms: ["Often no early symptoms", "Gradual vision loss", "Severe eye pain in acute cases"],
+    tests: ["Eye pressure measurement", "Optic nerve examination", "Visual field test"],
+    care: ["Attend eye examinations", "Follow specialist advice"],
+    treatment: "Requires eye specialist care. Sudden severe eye pain with blurred vision is an emergency."
+  },
+
+  // EAR, NOSE AND THROAT
+  {
+    name: "Ear Pain",
+    keywords: ["ear pain", "earache", "pain in ear", "blocked ear"],
+    possible: ["Middle-ear infection", "Outer-ear infection", "Earwax blockage"],
+    symptoms: ["Ear pain", "Blocked feeling", "Reduced hearing", "Discharge"],
+    tests: ["Ear examination", "Hearing test if indicated"],
+    care: ["Keep ear dry", "Do not insert cotton buds"],
+    treatment: "Depends on the cause. Sudden hearing loss needs urgent assessment."
+  },
+  {
+    name: "Hearing Loss",
+    keywords: ["hearing loss", "cannot hear", "deafness", "hearing difficulty"],
+    possible: ["Earwax blockage", "Inner-ear conditions", "Infection", "Noise-related hearing damage"],
+    symptoms: ["Reduced hearing", "Ringing", "Difficulty following conversations"],
+    tests: ["Ear examination", "Audiometry"],
+    care: ["Avoid loud noise", "Arrange hearing assessment"],
+    treatment: "Depends on the cause. Sudden hearing loss requires urgent medical attention."
+  },
+  {
+    name: "Sinusitis",
+    keywords: ["sinusitis", "sinus pain", "sinus infection", "facial pressure"],
+    possible: ["Viral sinusitis", "Bacterial sinusitis", "Allergic rhinitis"],
+    symptoms: ["Facial pressure", "Blocked nose", "Nasal discharge", "Reduced smell"],
+    tests: ["Clinical examination", "Imaging only in selected cases"],
+    care: ["Drink fluids", "Saline nasal rinses using safe prepared water", "Rest"],
+    treatment: "Treatment depends on duration and cause. Not every sinus infection requires antibiotics."
+  },
+  {
+    name: "Tonsillitis",
+    keywords: ["tonsillitis", "swollen tonsils", "throat infection"],
+    possible: ["Viral tonsillitis", "Bacterial tonsillitis"],
+    symptoms: ["Sore throat", "Painful swallowing", "Fever", "Swollen tonsils"],
+    tests: ["Throat examination", "Rapid strep test or throat swab when indicated"],
+    care: ["Drink fluids", "Rest", "Seek help if swallowing becomes difficult"],
+    treatment: "Depends on whether the cause is viral or bacterial."
+  },
+
+  // MUSCLES, BONES AND JOINTS
+  {
+    name: "Neck Knots and Lumps",
+    keywords: ["neck knot", "neck lump", "lump in neck", "neck swelling", "knots on neck"],
+    possible: ["Muscle trigger point", "Swollen lymph node", "Muscle strain", "Thyroid enlargement"],
+    symptoms: ["Lump or tight area", "Neck stiffness", "Tenderness"],
+    tests: ["Physical examination", "Ultrasound", "Blood tests if indicated"],
+    care: ["Do not squeeze lumps", "Arrange assessment for new or persistent lumps"],
+    treatment: "Depends on the cause. Growing, hard, or persistent lumps need clinical evaluation."
+  },
+  {
+    name: "Back Pain",
+    keywords: ["back pain", "lower back pain", "upper back pain", "backache"],
+    possible: ["Muscle strain", "Disc problems", "Nerve irritation", "Arthritis"],
+    symptoms: ["Back stiffness", "Pain with movement", "Muscle tightness"],
+    tests: ["Physical examination", "Imaging if indicated"],
+    care: ["Gentle movement if tolerated", "Avoid prolonged bed rest", "Seek advice if persistent"],
+    treatment: "Depends on the cause. Back pain with new bladder or bowel problems, saddle numbness, or leg weakness requires emergency assessment."
+  },
+  {
+    name: "Joint Pain and Arthritis",
+    keywords: ["joint pain", "arthritis", "knee pain", "joint swelling", "joint stiffness"],
+    possible: ["Osteoarthritis", "Rheumatoid arthritis", "Gout", "Joint injury"],
+    symptoms: ["Pain", "Swelling", "Stiffness", "Reduced movement"],
+    tests: ["Physical examination", "X-ray", "Inflammatory blood tests when indicated"],
+    care: ["Avoid movements that worsen pain", "Maintain appropriate activity", "Arrange assessment for swollen joints"],
+    treatment: "Depends on the type of arthritis. A suddenly hot, swollen joint with fever needs urgent assessment."
+  },
+  {
+    name: "Muscle Cramps",
+    keywords: ["muscle cramps", "leg cramps", "muscle spasm", "muscle tightness"],
+    possible: ["Muscle overuse", "Dehydration", "Electrolyte disturbance", "Medication effects"],
+    symptoms: ["Sudden painful tightening", "Muscle soreness"],
+    tests: ["Usually none for occasional cramps", "Electrolyte tests if indicated"],
+    care: ["Gentle stretching", "Hydration", "Avoid overexertion"],
+    treatment: "Persistent or frequent cramps should be assessed to identify the cause."
+  },
+
+  // DIGESTIVE SYSTEM
+  {
+    name: "Vomiting and Nausea",
+    keywords: ["vomiting", "vomit", "throwing up", "nausea"],
+    possible: ["Gastroenteritis", "Food poisoning", "Gastritis", "Migraine", "Medication effects"],
+    symptoms: ["Nausea", "Stomach cramps", "Diarrhea", "Dehydration"],
+    tests: ["Blood tests if indicated", "Stool tests in selected cases"],
+    care: ["Small sips of oral rehydration solution", "Watch for dehydration"],
+    treatment: "Depends on the cause. Blood in vomit, severe pain, or inability to retain fluids needs urgent assessment."
+  },
+  {
+    name: "Diarrhea",
+    keywords: ["diarrhea", "loose motion", "loose stools", "watery stool"],
+    possible: ["Viral gastroenteritis", "Food poisoning", "Food intolerance", "Medication effects"],
+    symptoms: ["Frequent loose stools", "Cramps", "Nausea", "Dehydration"],
+    tests: ["Usually none if mild", "Stool tests in selected cases", "Blood tests if indicated"],
+    care: ["Oral rehydration solution", "Continue suitable food as tolerated", "Monitor urine output"],
+    treatment: "Depends on the cause. Blood in stool, severe dehydration, or persistent symptoms require medical care."
+  },
+  {
+    name: "Constipation",
+    keywords: ["constipation", "hard stool", "difficulty passing stool"],
+    possible: ["Low dietary fibre", "Dehydration", "Medication effects", "Bowel conditions"],
+    symptoms: ["Hard stools", "Straining", "Bloating", "Infrequent bowel movements"],
+    tests: ["Clinical examination", "Additional tests if persistent or concerning"],
+    care: ["Gradually increase dietary fibre", "Drink fluids", "Maintain activity"],
+    treatment: "Depends on the cause. Severe pain, vomiting, or inability to pass gas needs urgent assessment."
+  },
+  {
+    name: "Acidity and GERD",
+    keywords: ["acidity", "heartburn", "acid reflux", "gerd", "burning chest after eating"],
+    possible: ["Acid reflux", "Gastroesophageal reflux disease", "Gastritis"],
+    symptoms: ["Burning sensation", "Regurgitation", "Sour taste", "Upper abdominal discomfort"],
+    tests: ["Clinical assessment", "Endoscopy in selected cases"],
+    care: ["Avoid personal food triggers", "Avoid lying down immediately after meals", "Consider smaller meals"],
+    treatment: "A clinician can advise suitable treatment. Chest pain must not automatically be assumed to be acidity."
+  },
+  {
+    name: "Peptic Ulcer",
+    keywords: ["stomach ulcer", "peptic ulcer", "ulcer pain"],
+    possible: ["H. pylori infection", "Medication-associated ulcer"],
+    symptoms: ["Upper abdominal pain", "Nausea", "Bloating"],
+    tests: ["H. pylori testing", "Endoscopy when indicated"],
+    care: ["Avoid unprescribed anti-inflammatory pain medicines", "Seek medical assessment"],
+    treatment: "Requires cause-specific medical treatment. Vomiting blood or black stools is an emergency."
+  },
+  {
+    name: "Gallstones",
+    keywords: ["gallstones", "gallbladder pain", "biliary pain"],
+    possible: ["Gallstones", "Gallbladder inflammation"],
+    symptoms: ["Upper right abdominal pain", "Nausea", "Vomiting"],
+    tests: ["Abdominal ultrasound", "Liver blood tests"],
+    care: ["Seek medical assessment for repeated attacks"],
+    treatment: "Depends on symptoms and complications. Fever or jaundice with abdominal pain requires urgent care."
+  },
+
+  // HEART AND CIRCULATION
+  {
+    name: "High Blood Pressure",
+    keywords: ["high blood pressure", "hypertension", "bp high"],
+    possible: ["Primary hypertension", "Secondary hypertension"],
+    symptoms: ["Often no symptoms", "Sometimes headache or other nonspecific symptoms"],
+    tests: ["Repeated blood pressure measurements", "Kidney tests", "Other cardiovascular risk assessment"],
+    care: ["Reduce excess salt", "Exercise appropriately", "Avoid tobacco", "Attend health checks"],
+    treatment: "A clinician decides whether medication and lifestyle treatment are needed. Very high readings with chest pain, breathlessness, or neurological symptoms require emergency care."
+  },
+  {
+    name: "Palpitations",
+    keywords: ["palpitations", "heart racing", "fast heartbeat", "irregular heartbeat"],
+    possible: ["Stress", "Arrhythmia", "Thyroid disorders", "Caffeine effects"],
+    symptoms: ["Racing heartbeat", "Fluttering", "Skipped beats", "Dizziness"],
+    tests: ["ECG", "Heart rhythm monitoring", "Blood tests when indicated"],
+    care: ["Avoid excessive stimulants", "Arrange assessment if recurrent"],
+    treatment: "Depends on the cause. Palpitations with chest pain, fainting, or severe breathlessness require emergency care."
+  },
+  {
+    name: "Heart Failure",
+    keywords: ["heart failure", "fluid in lungs", "heart weakness"],
+    possible: ["Heart failure with reduced ejection fraction", "Heart failure with preserved ejection fraction"],
+    symptoms: ["Breathlessness", "Leg swelling", "Fatigue", "Difficulty lying flat"],
+    tests: ["ECG", "Echocardiogram", "Blood tests"],
+    care: ["Seek medical care", "Follow an established treatment plan"],
+    treatment: "Requires ongoing specialist care and prescribed treatment."
+  },
+
+  // SKIN CONDITIONS
+  {
+    name: "Acne",
+    keywords: ["acne", "pimples", "spots", "blackheads"],
+    possible: ["Acne vulgaris", "Hormonal acne"],
+    symptoms: ["Pimples", "Blackheads", "Whiteheads", "Inflamed spots"],
+    tests: ["Usually clinical examination"],
+    care: ["Use gentle skin care", "Avoid picking spots"],
+    treatment: "Options include topical treatments and other clinician-directed therapies."
+  },
+  {
+    name: "Eczema",
+    keywords: ["eczema", "dry itchy skin", "atopic dermatitis"],
+    possible: ["Atopic dermatitis", "Contact dermatitis"],
+    symptoms: ["Dry skin", "Itching", "Redness", "Inflammation"],
+    tests: ["Skin examination", "Allergy assessment in selected cases"],
+    care: ["Use fragrance-free moisturiser", "Avoid known irritants"],
+    treatment: "Depends on severity. A clinician can recommend appropriate skin treatment."
+  },
+  {
+    name: "Fungal Skin Infection",
+    keywords: ["fungal infection", "ringworm", "athlete foot", "itchy circular rash"],
+    possible: ["Tinea corporis", "Athlete's foot", "Other fungal infections"],
+    symptoms: ["Itchy rash", "Scaling", "Circular patches"],
+    tests: ["Skin examination", "Skin scraping if uncertain"],
+    care: ["Keep affected areas clean and dry", "Do not share towels"],
+    treatment: "May require antifungal treatment. Avoid using steroid creams without medical advice."
+  },
+  {
+    name: "Psoriasis",
+    keywords: ["psoriasis", "scaly skin", "thick skin patches"],
+    possible: ["Plaque psoriasis", "Other psoriasis types"],
+    symptoms: ["Thick scaly patches", "Itching", "Dry skin"],
+    tests: ["Skin examination", "Biopsy in uncertain cases"],
+    care: ["Moisturise skin", "Avoid scratching", "Seek dermatology advice"],
+    treatment: "Treatment is individualised and may include topical or specialist therapies."
+  },
+
+  // URINARY AND KIDNEY CONDITIONS
+  {
+    name: "Urinary Tract Infection",
+    keywords: ["uti", "urine infection", "burning urination", "painful urination"],
+    possible: ["Bladder infection", "Urethritis", "Other urinary conditions"],
+    symptoms: ["Burning urination", "Frequent urination", "Urgency", "Lower abdominal discomfort"],
+    tests: ["Urine examination", "Urine culture when indicated"],
+    care: ["Drink adequate fluids", "Seek medical assessment"],
+    treatment: "Treatment depends on the cause. Fever with flank pain or vomiting requires prompt assessment."
+  },
+  {
+    name: "Kidney Stones",
+    keywords: ["kidney stone", "renal stone", "stone pain", "flank pain"],
+    possible: ["Kidney stones", "Ureteric stones"],
+    symptoms: ["Severe side or back pain", "Blood in urine", "Nausea", "Vomiting"],
+    tests: ["Urine test", "Ultrasound", "CT scan when indicated"],
+    care: ["Seek medical assessment", "Do not ignore severe pain or fever"],
+    treatment: "Depends on stone size and location. Fever with suspected kidney stone is urgent."
+  },
+
+  // HORMONAL AND METABOLIC
+  {
+    name: "Diabetes",
+    keywords: ["diabetes", "high sugar", "blood sugar", "high glucose"],
+    possible: ["Type 1 diabetes", "Type 2 diabetes", "Other diabetes types"],
+    symptoms: ["Increased thirst", "Frequent urination", "Fatigue", "Blurred vision"],
+    tests: ["Fasting glucose", "HbA1c", "Other tests when indicated"],
+    care: ["Follow a balanced diet", "Maintain appropriate activity", "Attend regular monitoring"],
+    treatment: "Requires an individualised medical plan. Never start or change diabetes medication without professional guidance."
+  },
+  {
+    name: "Thyroid Disorders",
+    keywords: ["thyroid", "hypothyroidism", "hyperthyroidism", "thyroid swelling"],
+    possible: ["Underactive thyroid", "Overactive thyroid", "Thyroid nodules"],
+    symptoms: ["Weight changes", "Fatigue", "Temperature sensitivity", "Heart rate changes"],
+    tests: ["TSH", "Free T4", "Thyroid ultrasound if indicated"],
+    care: ["Arrange clinical assessment", "Do not self-start thyroid supplements"],
+    treatment: "Treatment depends on thyroid function and the underlying condition."
+  },
+  {
+    name: "Obesity",
+    keywords: ["obesity", "overweight", "weight gain"],
+    possible: ["Excess body fat", "Hormonal or medication-related weight gain"],
+    symptoms: ["Increased body weight", "Possible joint strain", "Possible sleep problems"],
+    tests: ["BMI and waist assessment", "Blood pressure", "Glucose and cholesterol tests when indicated"],
+    care: ["Build sustainable food habits", "Increase suitable physical activity", "Seek supportive medical guidance"],
+    treatment: "A clinician can help develop a safe, individualised weight-management plan."
+  },
+
+  // MENTAL HEALTH AND SLEEP
+  {
+    name: "Anxiety",
+    keywords: ["anxiety", "panic", "panic attack", "excessive worry"],
+    possible: ["Anxiety disorder", "Panic disorder", "Stress-related symptoms"],
+    symptoms: ["Excessive worry", "Restlessness", "Rapid heartbeat", "Sleep problems"],
+    tests: ["Clinical mental health assessment", "Physical assessment when needed"],
+    care: ["Try grounding techniques", "Maintain regular sleep", "Talk to a trusted person"],
+    treatment: "Evidence-based psychological therapies and clinician-directed treatment can help."
+  },
+  {
+    name: "Depression",
+    keywords: ["depression", "depressed", "low mood", "hopelessness", "loss of interest"],
+    possible: ["Depressive disorder", "Other mental health or medical conditions"],
+    symptoms: ["Persistent low mood", "Loss of interest", "Sleep changes", "Low energy"],
+    tests: ["Mental health assessment", "Medical tests when indicated"],
+    care: ["Seek support", "Maintain social contact", "Arrange professional assessment"],
+    treatment: "Effective treatments are available, including psychological therapy and clinician-directed medication. If you may harm yourself, seek immediate emergency support."
+  },
+  {
+    name: "Insomnia",
+    keywords: ["insomnia", "cannot sleep", "sleep problems", "sleeplessness"],
+    possible: ["Insomnia disorder", "Stress-related sleep problems", "Sleep apnoea"],
+    symptoms: ["Difficulty falling asleep", "Waking during the night", "Daytime tiredness"],
+    tests: ["Sleep assessment", "Sleep study if indicated"],
+    care: ["Keep a regular sleep schedule", "Limit late caffeine", "Reduce bedtime screen use"],
+    treatment: "Behavioural sleep therapy is often helpful. A clinician can assess persistent sleep problems."
+  },
+
+  // REPRODUCTIVE HEALTH
+  {
+    name: "Menstrual Problems",
+    keywords: ["period pain", "irregular periods", "heavy periods", "missed period"],
+    possible: ["Menstrual irregularity", "Endometriosis", "Fibroids", "Hormonal conditions"],
+    symptoms: ["Cramping", "Heavy bleeding", "Irregular cycles", "Pelvic pain"],
+    tests: ["Pregnancy test when relevant", "Blood tests", "Pelvic ultrasound if indicated"],
+    care: ["Track menstrual cycles", "Seek assessment for severe or unusual bleeding"],
+    treatment: "Depends on the cause. Very heavy bleeding with faintness or severe pelvic pain needs urgent care."
+  },
+  {
+    name: "PCOS",
+    keywords: ["pcos", "polycystic ovary", "irregular periods with acne"],
+    possible: ["Polycystic ovary syndrome", "Other hormonal disorders"],
+    symptoms: ["Irregular periods", "Acne", "Excess facial hair", "Difficulty with weight management"],
+    tests: ["Hormone tests when indicated", "Glucose assessment", "Pelvic ultrasound in selected cases"],
+    care: ["Regular activity", "Balanced nutrition", "Arrange medical assessment"],
+    treatment: "Management is individualised and depends on symptoms and reproductive goals."
+  },
+
+  // BLOOD AND IMMUNE CONDITIONS
+  {
+    name: "Anemia",
+    keywords: ["anemia", "anaemia", "low hemoglobin", "low haemoglobin"],
+    possible: ["Iron deficiency anemia", "Vitamin B12 deficiency", "Folate deficiency", "Other blood disorders"],
+    symptoms: ["Fatigue", "Pale skin", "Dizziness", "Breathlessness on exertion"],
+    tests: ["CBC", "Iron studies", "Vitamin B12 and folate when indicated"],
+    care: ["Seek assessment to identify the cause", "Do not start high-dose supplements without advice"],
+    treatment: "Depends on the type and cause of anemia."
+  },
+  {
+    name: "Allergies",
+    keywords: ["allergy", "allergic reaction", "itchy eyes", "hay fever"],
+    possible: ["Allergic rhinitis", "Food allergy", "Skin allergy"],
+    symptoms: ["Sneezing", "Itching", "Rash", "Watery eyes"],
+    tests: ["Clinical history", "Allergy testing when indicated"],
+    care: ["Avoid known triggers", "Seek medical advice for recurring symptoms"],
+    treatment: "Depends on the allergy. Tongue or throat swelling or breathing difficulty is an emergency."
+  },
+
+  // CANCER AWARENESS
+  {
+    name: "Cancer Warning Signs",
+    keywords: ["cancer", "tumor", "tumour", "unexplained weight loss", "persistent lump"],
+    possible: ["Many different cancers and non-cancer conditions can cause these symptoms"],
+    symptoms: ["Persistent unexplained lump", "Unexplained weight loss", "Unusual bleeding", "Persistent changes in bodily functions"],
+    tests: ["Clinical examination", "Blood tests where appropriate", "Imaging or biopsy if indicated"],
+    care: ["Arrange medical assessment for persistent unexplained symptoms"],
+    treatment: "Cancer cannot be diagnosed from symptoms alone. Diagnosis and treatment require specialist assessment."
+  }
+];
